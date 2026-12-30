@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,7 +26,7 @@ a{color:inherit;text-decoration:none}
 .search{width:190px;padding:10px 14px;border-radius:22px;border:1px solid #46404d;background:#0c0a10;color:white;outline:none}
 .icon-btn{position:relative;background:none;border:0;color:white;font-size:23px}
 .cart-count{position:absolute;right:-8px;top:-7px;background:#f23267;border-radius:50%;font-size:11px;min-width:18px;height:18px}
-.hero{min-height:420px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,#050407 0%,#050407d9 32%,#05040755 58%,#05040710 100%),url("images/hero.jpg") right center/cover no-repeat,radial-gradient(circle at 75% 45%,#58207d,#09050f 56%);border-bottom:1px solid #422359}
+.hero{min-height:390px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,#050407 0%,#050407 34%,#050407bb 57%,#05040720 100%),url("images/hero.jpg") center 38%/cover no-repeat,radial-gradient(circle at 75% 45%,#58207d,#09050f 56%);border-bottom:1px solid #422359}
 .hero-content{width:min(680px,90%);padding:35px 5%}
 .hero-title{margin:0;font-size:clamp(52px,9vw,105px);font-weight:1000;font-style:italic;line-height:.8;letter-spacing:-5px;transform:skew(-8deg)}
 .hero-title span{display:block}
@@ -50,6 +51,7 @@ a{color:inherit;text-decoration:none}
 .card{min-width:0;overflow:hidden;background:linear-gradient(#17141c,#09090d);border:1px solid var(--border);border-radius:12px;transition:.2s}
 .card:hover{transform:translateY(-3px);border-color:#a42cff}
 .product-image{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#24202d;cursor:pointer}
+.empty-image{width:100%;aspect-ratio:1/1;background:#0d0a12;border-bottom:1px solid #302039}
 .card-info{padding:11px}
 .product-name{font-size:14px;font-weight:800;cursor:pointer}
 .price{margin:7px 0;font-size:16px;font-weight:bold}
@@ -64,9 +66,9 @@ a{color:inherit;text-decoration:none}
 .product-layout{display:grid;grid-template-columns:1.05fr 1fr;gap:30px}
 .gallery{min-width:0}
 .main-photo{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;background:#1b1721;border:1px solid #45304f}
+.main-photo-empty{width:100%;aspect-ratio:1/1;border-radius:14px;background:#0d0a12;border:1px solid #45304f}
 .thumbnails{display:flex;gap:9px;margin-top:10px;flex-wrap:wrap}
 .thumb{width:65px;height:65px;object-fit:cover;border-radius:8px;border:2px solid #493052;cursor:pointer}
-.thumb.active{border-color:#b43bff}
 .details{padding:5px 0}
 .product-category{color:#c47bff;font-size:12px;letter-spacing:2px}
 .details h1{font-size:30px;margin:10px 0}
@@ -83,7 +85,6 @@ a{color:inherit;text-decoration:none}
 .size-guide{color:#c47bff;font-size:13px;margin-top:12px;display:inline-block}
 .quantity{display:flex;align-items:center;gap:15px}
 .quantity button{width:34px;height:34px;border:1px solid #71439a;color:white;background:#281334;border-radius:7px;font-size:18px}
-.quantity span{font-weight:bold}
 .detail-actions{display:flex;gap:10px;margin-top:20px}
 .detail-actions button{flex:1;padding:15px 8px;border-radius:25px;font-weight:bold}
 .add-detail{background:#21152c;color:white;border:1px solid #a33bdf}
@@ -225,6 +226,7 @@ footer{padding:22px;text-align:center;font-size:12px;color:#89818f;background:#0
 <div class="product-layout">
 <div class="gallery">
 <img id="detailImage" class="main-photo" src="" alt="Product photo">
+<div id="detailEmpty" class="main-photo-empty hidden"></div>
 <div class="thumbnails" id="thumbnails"></div>
 </div>
 <div class="details">
@@ -362,7 +364,19 @@ const products = [
 {id:"9",name:"Demon Slayer Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-09.jpg",description:"Anime-inspired hoodie with a comfortable streetwear look."},
 {id:"10",name:"Jujutsu Kaisen T-Shirt",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-10.jpg",description:"Jujutsu Kaisen-inspired oversized T-shirt."},
 {id:"11",name:"Akatsuki Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-11.jpg",description:"Akatsuki-inspired hoodie for your anime collection."},
-{id:"12",name:"Anime Dream T-Shirt",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-12.jpg",description:"Anime graphic T-shirt with a relaxed everyday fit."}
+{id:"12",name:"Anime Dream T-Shirt",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-12.jpg",description:"Anime graphic T-shirt with a relaxed everyday fit."},
+{id:"13",name:"Anime Black Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"",description:"Premium anime black hoodie for streetwear lovers."},
+{id:"14",name:"Anime Graphic Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"",description:"Stylish anime graphic oversized T-shirt."},
+{id:"15",name:"Anime Purple Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"",description:"Premium anime-inspired purple hoodie."},
+{id:"16",name:"Anime Streetwear Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"",description:"Comfortable oversized anime streetwear T-shirt."},
+{id:"17",name:"Anime Premium Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"",description:"Premium hoodie for everyday anime styling."},
+{id:"18",name:"Anime Printed Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"",description:"Anime-inspired printed oversized T-shirt."},
+{id:"19",name:"Dark Anime Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"",description:"Dark anime streetwear hoodie."},
+{id:"20",name:"Anime Casual Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"",description:"Casual anime-inspired oversized T-shirt."},
+{id:"21",name:"Anime Style Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"",description:"Anime-inspired premium streetwear hoodie."},
+{id:"22",name:"Anime Vibe Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"",description:"Relaxed fit anime graphic T-shirt."},
+{id:"23",name:"Anime Collection Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"",description:"Premium anime collection hoodie."},
+{id:"24",name:"Anime Oversized Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"",description:"Premium oversized anime streetwear T-shirt."}
 ];
 
 const $ = s => document.querySelector(s);
@@ -394,7 +408,13 @@ const q=$("#searchInput").value.trim().toLowerCase();
 return products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(p.name+" "+p.category).toLowerCase().includes(q));
 }
 function setImageFallback(img,name){
+if(!img || !img.getAttribute("src"))return;
 img.onerror=()=>{img.onerror=null;img.src=imageFallback(name)};
+}
+function productPhoto(p){
+return p.image
+? `<img class="product-image" src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" data-open="${p.id}">`
+: `<div class="empty-image"></div>`;
 }
 function renderProducts(){
 const list=filteredProducts();
@@ -402,7 +422,7 @@ const shown=list.slice(0,visibleCount);
 $("#resultCount").textContent=shown.length+" of "+list.length+" products";
 $("#productGrid").innerHTML=shown.length?shown.map(p=>`
 <article class="card">
-<img class="product-image" src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" data-open="${p.id}">
+${productPhoto(p)}
 <div class="card-info">
 <div class="product-name" data-open="${p.id}">${escapeHTML(p.name)}</div>
 <div class="price">${money(p.price)} <span class="old-price">${money(p.oldPrice)}</span> <span class="discount">${moneyDiscount(p)}</span></div>
@@ -423,9 +443,21 @@ $("#homePage").classList.add("hidden");
 $("#productPage").classList.remove("hidden");
 $("#detailCategory").textContent=p.category.toUpperCase();
 $("#detailName").textContent=p.name;
-$("#detailImage").src=p.image;
 $("#detailImage").alt=p.name;
+$("#detailImage").onerror=null;
+if(p.image){
+$("#detailImage").src=p.image;
+$("#detailImage").classList.remove("hidden");
+$("#detailEmpty").classList.add("hidden");
 setImageFallback($("#detailImage"),p.name);
+$("#thumbnails").innerHTML=`<img class="thumb active" src="${escapeHTML(p.image)}" alt="Product photo">`;
+setImageFallback($("#thumbnails").querySelector("img"),p.name);
+}else{
+$("#detailImage").removeAttribute("src");
+$("#detailImage").classList.add("hidden");
+$("#detailEmpty").classList.remove("hidden");
+$("#thumbnails").innerHTML="";
+}
 $("#detailPrice").textContent=money(p.price);
 $("#detailOldPrice").textContent=money(p.oldPrice);
 $("#detailDiscount").textContent=moneyDiscount(p)+" · You save "+money(p.oldPrice-p.price);
@@ -434,12 +466,10 @@ $("#longDescription").textContent=p.description+" Please check the product photo
 $("#longCategory").textContent=p.category;
 $("#detailQty").textContent=detailQty;
 updateSizeButtons();
-$("#thumbnails").innerHTML=`<img class="thumb active" src="${escapeHTML(p.image)}" alt="Product photo">`;
-setImageFallback($("#thumbnails").querySelector("img"),p.name);
 const related=products.filter(x=>x.id!==p.id).slice(0,4);
 $("#relatedProducts").innerHTML=related.map(x=>`
 <article class="card">
-<img class="product-image" src="${escapeHTML(x.image)}" data-open="${x.id}" alt="${escapeHTML(x.name)}">
+${productPhoto(x)}
 <div class="card-info">
 <div class="product-name" data-open="${x.id}">${escapeHTML(x.name)}</div>
 <div class="price">${money(x.price)}</div>
@@ -504,7 +534,7 @@ $("#cartCount").textContent=entries.reduce((s,x)=>s+x.item.qty,0);
 $("#cartTotal").textContent=money(cartTotal());
 $("#cartItems").innerHTML=entries.length?entries.map(({key,item,p})=>`
 <div class="cart-item">
-<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}">
+${p.image?`<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}">`:""}
 <div class="cart-item-details">
 <strong>${escapeHTML(p.name)}</strong>
 <span>Size: ${escapeHTML(item.size)}</span><br>
