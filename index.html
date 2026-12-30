@@ -95,7 +95,6 @@ a{color:inherit;text-decoration:none}
 .size-table{width:100%;border-collapse:collapse;font-size:13px}
 .size-table th,.size-table td{padding:11px;border:1px solid #493052;text-align:center}
 .size-table th{background:#25142f}
-.related-title{margin:35px 0 15px}
 .backdrop{display:none;position:fixed;inset:0;z-index:80;background:#000b}
 .backdrop.show{display:block}
 .drawer{position:fixed;top:0;right:0;bottom:0;z-index:81;width:min(430px,100%);padding:20px;background:#131019;box-shadow:-10px 0 35px #0009;transform:translateX(105%);transition:.25s;display:flex;flex-direction:column}
@@ -232,10 +231,7 @@ footer{padding:22px;text-align:center;font-size:12px;color:#89818f;background:#0
 <div class="product-category" id="detailCategory"></div>
 <h1 id="detailName"></h1>
 <div class="rating">★★★★★ <span style="color:#c6bdcc">Premium Collection</span></div>
-<div class="detail-price">
-<span id="detailPrice"></span>
-<span class="detail-old" id="detailOldPrice"></span>
-</div>
+<div class="detail-price"><span id="detailPrice"></span><span class="detail-old" id="detailOldPrice"></span></div>
 <div class="save-text" id="detailDiscount"></div>
 <p class="description" id="detailDescription"></p>
 <div class="detail-line">
@@ -307,10 +303,7 @@ footer{padding:22px;text-align:center;font-size:12px;color:#89818f;background:#0
 
 <div class="backdrop" id="backdrop"></div>
 <aside class="drawer" id="cartDrawer">
-<div class="drawer-head">
-<h2>Your Cart 🛒</h2>
-<button id="closeCart">×</button>
-</div>
+<div class="drawer-head"><h2>Your Cart 🛒</h2><button id="closeCart">×</button></div>
 <div class="cart-items" id="cartItems"></div>
 <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
 <button class="primary-btn" style="width:100%" onclick="openCheckout()">PROCEED TO CHECKOUT →</button>
@@ -318,10 +311,7 @@ footer{padding:22px;text-align:center;font-size:12px;color:#89818f;background:#0
 
 <div class="modal-wrap" id="checkoutModal">
 <div class="checkout-box">
-<div class="checkout-head">
-<h2>Delivery Details</h2>
-<button onclick="closeCheckout()">×</button>
-</div>
+<div class="checkout-head"><h2>Delivery Details</h2><button onclick="closeCheckout()">×</button></div>
 <p style="color:#bdb3c7;font-size:13px">Please fill in your correct delivery details.</p>
 <form id="checkoutForm">
 <div class="form-grid">
@@ -347,7 +337,7 @@ footer{padding:22px;text-align:center;font-size:12px;color:#89818f;background:#0
 </div>
 <div class="payment-box">
 <b>UPI PAYMENT</b>
-<p>UPI ID: <strong id="upiDisplay">YOUR-UPI-ID@BANK</strong></p>
+<p>UPI ID: <strong id="upiDisplay">9334469386@superyes</strong></p>
 <p>Payment is not automatically verified by this website. The seller must check the payment in their bank or UPI account before dispatch.</p>
 </div>
 <div class="total-checkout">Order Total: <span id="checkoutTotal">₹0</span></div>
@@ -357,11 +347,10 @@ footer{padding:22px;text-align:center;font-size:12px;color:#89818f;background:#0
 </div>
 
 <script>
-/* CHANGE THESE BEFORE ACCEPTING REAL ORDERS */
 const WHATSAPP_NUMBER = "91XXXXXXXXXX";
 const UPI_ID = "9334469386@superyes";
 
-/* PRODUCT DATA - 24 PRODUCTS */
+/* IMPORTANT: anime-01.jpg is in the repository root, so its path has no images/ */
 const products = [
 {id:"1",name:"Tokyo Revengers Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"images/Instagram-01.jpg",description:"Premium anime-inspired hoodie with a bold streetwear look. Comfortable for everyday styling."},
 {id:"2",name:"Itachi Anime T-Shirt",category:"Oversized Tees",price:999,oldPrice:1999,image:"images/Instagram-02.jpg",description:"Anime-inspired oversized T-shirt for your everyday streetwear look."},
@@ -375,7 +364,7 @@ const products = [
 {id:"10",name:"Jujutsu Kaisen T-Shirt",category:"Oversized Tees",price:999,oldPrice:1999,image:"images/Instagram-10.jpg",description:"Jujutsu Kaisen-inspired oversized T-shirt."},
 {id:"11",name:"Akatsuki Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"images/Instagram-11.jpg",description:"Akatsuki-inspired hoodie for your anime collection."},
 {id:"12",name:"Anime Dream T-Shirt",category:"Oversized Tees",price:999,oldPrice:1999,image:"images/Instagram-12.jpg",description:"Anime graphic T-shirt with a relaxed everyday fit."},
-{id:"13",name:"Anime Black Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"images/anime-01.jpg",description:"Premium anime black hoodie for streetwear lovers."},
+{id:"13",name:"Anime Black Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-01.jpg",description:"Premium anime black hoodie for streetwear lovers."},
 {id:"14",name:"Anime Graphic Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"images/anime-02.jpg",description:"Stylish anime graphic oversized T-shirt."},
 {id:"15",name:"Anime Purple Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"images/anime-03.jpg",description:"Premium anime-inspired purple hoodie."},
 {id:"16",name:"Anime Streetwear Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"images/anime-04.jpg",description:"Comfortable oversized anime streetwear T-shirt."},
@@ -402,8 +391,7 @@ function escapeHTML(v){
 return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 function imageFallback(name){
-const safe=escapeHTML(name);
-const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="#17101f"/><text x="300" y="260" text-anchor="middle" fill="#b43bff" font-size="100" font-family="Arial">V</text><text x="300" y="330" text-anchor="middle" fill="white" font-size="25" font-family="Arial">${safe}</text></svg>`;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="#17101f"/><text x="300" y="260" text-anchor="middle" fill="#b43bff" font-size="100" font-family="Arial">V</text><text x="300" y="330" text-anchor="middle" fill="white" font-size="25" font-family="Arial">${escapeHTML(name)}</text></svg>`;
 return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
 }
 function moneyDiscount(p){
@@ -417,6 +405,9 @@ $("#filters").innerHTML=cats.map(c=>`<button class="filter ${activeCategory===c?
 function filteredProducts(){
 const q=$("#searchInput").value.trim().toLowerCase();
 return products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(p.name+" "+p.category).toLowerCase().includes(q));
+}
+function setImageFallback(img,name){
+img.onerror=()=>{img.onerror=null;img.src=imageFallback(name)};
 }
 function renderProducts(){
 const list=filteredProducts();
@@ -434,7 +425,7 @@ $("#productGrid").innerHTML=shown.length?shown.map(p=>`
 </div>
 </div>
 </article>`).join(""):`<div style="padding:40px">No products found.</div>`;
-$("#productGrid").querySelectorAll("img").forEach(img=>{img.onerror=()=>{img.onerror=null;img.src=imageFallback(img.alt)}});
+$("#productGrid").querySelectorAll("img").forEach(img=>setImageFallback(img,img.alt));
 $("#loadMore").style.display=list.length>visibleCount?"inline-block":"none";
 }
 function openProduct(id,addHistory=true){
@@ -447,7 +438,7 @@ $("#detailCategory").textContent=p.category.toUpperCase();
 $("#detailName").textContent=p.name;
 $("#detailImage").src=p.image;
 $("#detailImage").alt=p.name;
-$("#detailImage").onerror=()=>{$("#detailImage").src=imageFallback(p.name)};
+setImageFallback($("#detailImage"),p.name);
 $("#detailPrice").textContent=money(p.price);
 $("#detailOldPrice").textContent=money(p.oldPrice);
 $("#detailDiscount").textContent=moneyDiscount(p)+" · You save "+money(p.oldPrice-p.price);
@@ -457,7 +448,7 @@ $("#longCategory").textContent=p.category;
 $("#detailQty").textContent=detailQty;
 updateSizeButtons();
 $("#thumbnails").innerHTML=`<img class="thumb active" src="${escapeHTML(p.image)}" alt="Product photo">`;
-$("#thumbnails").querySelector("img").onerror=e=>e.target.src=imageFallback(p.name);
+setImageFallback($("#thumbnails").querySelector("img"),p.name);
 const related=products.filter(x=>x.id!==p.id).slice(0,4);
 $("#relatedProducts").innerHTML=related.map(x=>`
 <article class="card">
@@ -468,7 +459,7 @@ $("#relatedProducts").innerHTML=related.map(x=>`
 <button class="buy-btn" style="width:100%;padding:9px" data-open="${x.id}">View Product</button>
 </div>
 </article>`).join("");
-$("#relatedProducts").querySelectorAll("img").forEach(img=>{img.onerror=()=>img.src=imageFallback(img.alt)});
+$("#relatedProducts").querySelectorAll("img").forEach(img=>setImageFallback(img,img.alt));
 if(addHistory)history.pushState({page:"product",id:p.id},"","#product-"+p.id);
 window.scrollTo(0,0);
 }
