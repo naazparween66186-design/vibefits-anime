@@ -25,7 +25,7 @@ a{color:inherit;text-decoration:none}
 .search{width:190px;padding:10px 14px;border-radius:22px;border:1px solid #46404d;background:#0c0a10;color:white;outline:none}
 .icon-btn{position:relative;background:none;border:0;color:white;font-size:23px}
 .cart-count{position:absolute;right:-8px;top:-7px;background:#f23267;border-radius:50%;font-size:11px;min-width:18px;height:18px}
-.hero{min-height:390px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,#050407 0%,#050407 34%,#050407bb 57%,#05040720 100%),url("images/hero.jpg") center 38%/cover no-repeat,radial-gradient(circle at 75% 45%,#58207d,#09050f 56%);border-bottom:1px solid #422359}
+.hero{min-height:420px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,#050407 0%,#050407d9 32%,#05040755 58%,#05040710 100%),url("images/hero.jpg") right center/cover no-repeat,radial-gradient(circle at 75% 45%,#58207d,#09050f 56%);border-bottom:1px solid #422359}
 .hero-content{width:min(680px,90%);padding:35px 5%}
 .hero-title{margin:0;font-size:clamp(52px,9vw,105px);font-weight:1000;font-style:italic;line-height:.8;letter-spacing:-5px;transform:skew(-8deg)}
 .hero-title span{display:block}
@@ -351,30 +351,18 @@ const WHATSAPP_NUMBER = "91XXXXXXXXXX";
 const UPI_ID = "9334469386@superyes";
 
 const products = [
-{id:"1",name:"Tokyo Revengers Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"images/Instagram-01.jpg",description:"Premium anime-inspired hoodie with a bold streetwear look. Comfortable for everyday styling."},
-{id:"2",name:"Itachi Anime T-Shirt",category:"Oversized Tees",price:999,oldPrice:1999,image:"images/Instagram-02.jpg",description:"Anime-inspired oversized T-shirt for your everyday streetwear look."},
-{id:"3",name:"Gojo Anime Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"images/Instagram-03.jpg",description:"A premium anime streetwear hoodie inspired by Gojo."},
-{id:"4",name:"Uchiha T-Shirt",category:"Oversized Tees",price:999,oldPrice:1999,image:"images/Instagram-04.jpg",description:"A statement anime graphic T-shirt with an oversized look."},
-{id:"5",name:"Naruto Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"images/Instagram-05.jpg",description:"Naruto-inspired hoodie for anime fans and streetwear lovers."},
-{id:"6",name:"Akatsuki T-Shirt",category:"Oversized Tees",price:999,oldPrice:1999,image:"images/Instagram-06.jpg",description:"Akatsuki-inspired anime T-shirt with a bold graphic style."},
-{id:"7",name:"Anime Shadow Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"images/Instagram-07.jpg",description:"Dark anime-inspired hoodie made for everyday streetwear styling."},
-{id:"8",name:"Demon Slayer T-Shirt",category:"Oversized Tees",price:999,oldPrice:1999,image:"images/Instagram-08.jpg",description:"Demon Slayer-inspired oversized graphic T-shirt."},
-{id:"9",name:"Demon Slayer Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"images/Instagram-09.jpg",description:"Anime-inspired hoodie with a comfortable streetwear look."},
-{id:"10",name:"Jujutsu Kaisen T-Shirt",category:"Oversized Tees",price:999,oldPrice:1999,image:"images/Instagram-10.jpg",description:"Jujutsu Kaisen-inspired oversized T-shirt."},
-{id:"11",name:"Akatsuki Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"images/Instagram-11.jpg",description:"Akatsuki-inspired hoodie for your anime collection."},
-{id:"12",name:"Anime Dream T-Shirt",category:"Oversized Tees",price:999,oldPrice:1999,image:"images/Instagram-12.jpg",description:"Anime graphic T-shirt with a relaxed everyday fit."},
-{id:"13",name:"Anime Black Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-01.jpg",description:"Premium anime black hoodie for streetwear lovers."},
-{id:"14",name:"Anime Graphic Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-02.jpg",description:"Stylish anime graphic oversized T-shirt."},
-{id:"15",name:"Anime Purple Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-03.jpg",description:"Premium anime-inspired purple hoodie."},
-{id:"16",name:"Anime Streetwear Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-04.jpg",description:"Comfortable oversized anime streetwear T-shirt."},
-{id:"17",name:"Anime Premium Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-05.jpg",description:"Premium hoodie for everyday anime styling."},
-{id:"18",name:"Anime Printed Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-06.jpg",description:"Anime-inspired printed oversized T-shirt."},
-{id:"19",name:"Dark Anime Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-07.jpg",description:"Dark anime streetwear hoodie."},
-{id:"20",name:"Anime Casual Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-08.jpg",description:"Casual anime-inspired oversized T-shirt."},
-{id:"21",name:"Anime Style Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-09.jpg",description:"Anime-inspired premium streetwear hoodie."},
-{id:"22",name:"Anime Vibe Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-10.jpg",description:"Relaxed fit anime graphic T-shirt."},
-{id:"23",name:"Anime Collection Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-11.jpg",description:"Premium anime collection hoodie."},
-{id:"24",name:"Anime Oversized Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-12.jpg",description:"Premium oversized anime streetwear T-shirt."}
+{id:"1",name:"Tokyo Revengers Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-01.jpg",description:"Premium anime-inspired hoodie with a bold streetwear look. Comfortable for everyday styling."},
+{id:"2",name:"Itachi Anime T-Shirt",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-02.jpg",description:"Anime-inspired oversized T-shirt for your everyday streetwear look."},
+{id:"3",name:"Gojo Anime Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-03.jpg",description:"A premium anime streetwear hoodie inspired by Gojo."},
+{id:"4",name:"Uchiha T-Shirt",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-04.jpg",description:"A statement anime graphic T-shirt with an oversized look."},
+{id:"5",name:"Naruto Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-05.jpg",description:"Naruto-inspired hoodie for anime fans and streetwear lovers."},
+{id:"6",name:"Akatsuki T-Shirt",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-06.jpg",description:"Akatsuki-inspired anime T-shirt with a bold graphic style."},
+{id:"7",name:"Anime Shadow Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-07.jpg",description:"Dark anime-inspired hoodie made for everyday streetwear styling."},
+{id:"8",name:"Demon Slayer T-Shirt",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-08.jpg",description:"Demon Slayer-inspired oversized graphic T-shirt."},
+{id:"9",name:"Demon Slayer Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-09.jpg",description:"Anime-inspired hoodie with a comfortable streetwear look."},
+{id:"10",name:"Jujutsu Kaisen T-Shirt",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-10.jpg",description:"Jujutsu Kaisen-inspired oversized T-shirt."},
+{id:"11",name:"Akatsuki Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-11.jpg",description:"Akatsuki-inspired hoodie for your anime collection."},
+{id:"12",name:"Anime Dream T-Shirt",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-12.jpg",description:"Anime graphic T-shirt with a relaxed everyday fit."}
 ];
 
 const $ = s => document.querySelector(s);
