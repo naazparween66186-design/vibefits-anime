@@ -5,8 +5,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VIBEFITS ANIME | Wear Your Anime Vibe</title>
+
 <style>
-:root{--bg:#060508;--panel:#121019;--purple:#9a20ff;--light:#bc63ff;--text:#f8f6ff;--muted:#aaa6b2;--border:#443052}
+:root{
+--bg:#060508;
+--panel:#121019;
+--purple:#9a20ff;
+--light:#bc63ff;
+--text:#f8f6ff;
+--muted:#aaa6b2;
+--border:#443052
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
@@ -14,7 +23,12 @@ button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 .hidden{display:none!important}
-.topbar{position:sticky;top:0;z-index:50;min-height:65px;padding:9px 3%;display:flex;align-items:center;justify-content:space-between;gap:15px;background:#08060bf5;border-bottom:1px solid #302039}
+
+.topbar{
+position:sticky;top:0;z-index:50;min-height:65px;padding:9px 3%;
+display:flex;align-items:center;justify-content:space-between;gap:15px;
+background:#08060bf5;border-bottom:1px solid #302039
+}
 .logo{display:flex;align-items:center;gap:8px;font-weight:950;font-style:italic}
 .logo-mark{font-size:42px;color:var(--purple);text-shadow:0 0 14px #7820ff}
 .logo-text{font-size:17px;line-height:1}
@@ -25,8 +39,13 @@ a{color:inherit;text-decoration:none}
 .header-actions{display:flex;align-items:center;gap:12px}
 .search{width:190px;padding:10px 14px;border-radius:22px;border:1px solid #46404d;background:#0c0a10;color:white;outline:none}
 .icon-btn{position:relative;background:none;border:0;color:white;font-size:23px}
-.cart-count{position:absolute;right:-8px;top:-7px;background:#f23267;border-radius:50%;font-size:11px;min-width:18px;height:18px}
-.hero{min-height:390px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,#050407 0%,#050407 34%,#050407bb 57%,#05040720 100%),url("images/hero.jpg") center 38%/cover no-repeat,radial-gradient(circle at 75% 45%,#58207d,#09050f 56%);border-bottom:1px solid #422359}
+.cart-count{position:absolute;right:-8px;top:-7px;background:#f23267;border-radius:50%;font-size:11px;min-width:18px;height:18px;text-align:center}
+
+.hero{
+min-height:390px;display:flex;align-items:center;overflow:hidden;
+background:linear-gradient(90deg,#050407 0%,#050407 34%,#050407bb 57%,#05040720 100%),url("images/hero.jpg") center 38%/cover no-repeat,radial-gradient(circle at 75% 45%,#58207d,#09050f 56%);
+border-bottom:1px solid #422359
+}
 .hero-content{width:min(680px,90%);padding:35px 5%}
 .hero-title{margin:0;font-size:clamp(52px,9vw,105px);font-weight:1000;font-style:italic;line-height:.8;letter-spacing:-5px;transform:skew(-8deg)}
 .hero-title span{display:block}
@@ -38,6 +57,7 @@ a{color:inherit;text-decoration:none}
 .benefit b{font-size:25px;color:#ae47ff}
 .primary-btn{border:0;border-radius:25px;padding:12px 25px;background:linear-gradient(110deg,#b329ff,#7511f4);color:white;font-weight:800}
 .primary-btn:hover{filter:brightness(1.18)}
+
 .shop{max-width:1500px;margin:auto;padding:18px 12px 45px}
 .section-heading{padding:12px 4px 18px}
 .section-heading small{color:var(--light);letter-spacing:2px;font-weight:bold}
@@ -51,7 +71,6 @@ a{color:inherit;text-decoration:none}
 .card{min-width:0;overflow:hidden;background:linear-gradient(#17141c,#09090d);border:1px solid var(--border);border-radius:12px;transition:.2s}
 .card:hover{transform:translateY(-3px);border-color:#a42cff}
 .product-image{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#24202d;cursor:pointer}
-.empty-image{width:100%;aspect-ratio:1/1;background:#0d0a12;border-bottom:1px solid #302039}
 .card-info{padding:11px}
 .product-name{font-size:14px;font-weight:800;cursor:pointer}
 .price{margin:7px 0;font-size:16px;font-weight:bold}
@@ -61,14 +80,15 @@ a{color:inherit;text-decoration:none}
 .card-buttons button{flex:1;padding:9px 4px;border-radius:20px;font-size:11px;font-weight:bold}
 .outline-btn{border:1px solid #65606b;background:transparent;color:white}
 .buy-btn{border:0;color:white;background:linear-gradient(110deg,#a92cff,#780fe7)}
+
 .product-page{max-width:1200px;margin:auto;padding:20px 15px 55px}
 .back-btn{background:#17101e;border:1px solid #593274;color:white;padding:10px 17px;border-radius:22px;margin-bottom:20px}
 .product-layout{display:grid;grid-template-columns:1.05fr 1fr;gap:30px}
 .gallery{min-width:0}
 .main-photo{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;background:#1b1721;border:1px solid #45304f}
-.main-photo-empty{width:100%;aspect-ratio:1/1;border-radius:14px;background:#0d0a12;border:1px solid #45304f}
 .thumbnails{display:flex;gap:9px;margin-top:10px;flex-wrap:wrap}
 .thumb{width:65px;height:65px;object-fit:cover;border-radius:8px;border:2px solid #493052;cursor:pointer}
+.thumb.active{border-color:#b43bff}
 .details{padding:5px 0}
 .product-category{color:#c47bff;font-size:12px;letter-spacing:2px}
 .details h1{font-size:30px;margin:10px 0}
@@ -85,6 +105,7 @@ a{color:inherit;text-decoration:none}
 .size-guide{color:#c47bff;font-size:13px;margin-top:12px;display:inline-block}
 .quantity{display:flex;align-items:center;gap:15px}
 .quantity button{width:34px;height:34px;border:1px solid #71439a;color:white;background:#281334;border-radius:7px;font-size:18px}
+.quantity span{font-weight:bold}
 .detail-actions{display:flex;gap:10px;margin-top:20px}
 .detail-actions button{flex:1;padding:15px 8px;border-radius:25px;font-weight:bold}
 .add-detail{background:#21152c;color:white;border:1px solid #a33bdf}
@@ -96,6 +117,7 @@ a{color:inherit;text-decoration:none}
 .size-table{width:100%;border-collapse:collapse;font-size:13px}
 .size-table th,.size-table td{padding:11px;border:1px solid #493052;text-align:center}
 .size-table th{background:#25142f}
+
 .backdrop{display:none;position:fixed;inset:0;z-index:80;background:#000b}
 .backdrop.show{display:block}
 .drawer{position:fixed;top:0;right:0;bottom:0;z-index:81;width:min(430px,100%);padding:20px;background:#131019;box-shadow:-10px 0 35px #0009;transform:translateX(105%);transition:.25s;display:flex;flex-direction:column}
@@ -111,6 +133,7 @@ a{color:inherit;text-decoration:none}
 .qty button{border:1px solid #71439a;color:white;background:#281334;border-radius:4px;min-width:25px;height:25px}
 .remove{margin-left:auto;color:#ff7f9e!important;border:0!important;background:none!important}
 .cart-total{display:flex;justify-content:space-between;padding:18px 0;font-size:19px;font-weight:bold}
+
 .modal-wrap{display:none;position:fixed;inset:0;z-index:100;background:#000d;overflow:auto;padding:18px}
 .modal-wrap.show{display:block}
 .checkout-box{max-width:620px;margin:20px auto;padding:22px;background:#15111d;border:1px solid #653d7c;border-radius:15px}
@@ -130,6 +153,7 @@ a{color:inherit;text-decoration:none}
 .info-section h2{color:white}
 .info-section a{color:#c781ff}
 footer{padding:22px;text-align:center;font-size:12px;color:#89818f;background:#0e0b13}
+
 @media(max-width:850px){
 .topbar{flex-wrap:wrap}
 .nav{order:3;width:100%;justify-content:center}
@@ -164,6 +188,7 @@ footer{padding:22px;text-align:center;font-size:12px;color:#89818f;background:#0
 }
 </style>
 </head>
+
 <body>
 
 <header class="topbar">
@@ -171,12 +196,14 @@ footer{padding:22px;text-align:center;font-size:12px;color:#89818f;background:#0
 <span class="logo-mark">V</span>
 <span class="logo-text">VIBEFITS<em>ANIME</em></span>
 </a>
+
 <nav class="nav">
 <a href="#" onclick="goHome();return false">Home</a>
 <a href="#shop" onclick="goHome();return false">Shop</a>
 <a href="#about" onclick="goHome();return false">About</a>
 <a href="#contact" onclick="goHome();return false">Contact</a>
 </nav>
+
 <div class="header-actions">
 <input class="search" id="searchInput" type="search" placeholder="Search anime wear...">
 <button class="icon-btn" id="openCart">🛒<span class="cart-count" id="cartCount">0</span></button>
@@ -184,6 +211,7 @@ footer{padding:22px;text-align:center;font-size:12px;color:#89818f;background:#0
 </header>
 
 <main id="homePage">
+
 <section class="hero">
 <div class="hero-content">
 <h1 class="hero-title"><span>VIBEFITS</span><span class="purple">ANIME</span></h1>
@@ -196,6 +224,7 @@ footer{padding:22px;text-align:center;font-size:12px;color:#89818f;background:#0
 <a class="primary-btn" href="#shop">Shop Now →</a>
 </div>
 </section>
+
 <section class="shop" id="shop">
 <div class="section-heading">
 <small>✦ VIBEFITS ANIME COLLECTION</small>
@@ -210,10 +239,12 @@ footer{padding:22px;text-align:center;font-size:12px;color:#89818f;background:#0
 <button class="primary-btn" id="loadMore">Load More Products ↓</button>
 </div>
 </section>
+
 <section class="info-section" id="about">
 <h2>About VIBEFITS ANIME</h2>
 <p>Anime-inspired streetwear for fans who wear their vibe with pride.</p>
 </section>
+
 <section class="info-section" id="contact">
 <h2>Contact Us</h2>
 <p>For product and order enquiries, contact us through WhatsApp checkout.</p>
@@ -223,12 +254,13 @@ footer{padding:22px;text-align:center;font-size:12px;color:#89818f;background:#0
 
 <main id="productPage" class="product-page hidden">
 <button class="back-btn" onclick="goHome()">← Back to products</button>
+
 <div class="product-layout">
 <div class="gallery">
 <img id="detailImage" class="main-photo" src="" alt="Product photo">
-<div id="detailEmpty" class="main-photo-empty hidden"></div>
 <div class="thumbnails" id="thumbnails"></div>
 </div>
+
 <div class="details">
 <div class="product-category" id="detailCategory"></div>
 <h1 id="detailName"></h1>
@@ -236,6 +268,7 @@ footer{padding:22px;text-align:center;font-size:12px;color:#89818f;background:#0
 <div class="detail-price"><span id="detailPrice"></span><span class="detail-old" id="detailOldPrice"></span></div>
 <div class="save-text" id="detailDiscount"></div>
 <p class="description" id="detailDescription"></p>
+
 <div class="detail-line">
 <div class="detail-label">SELECT SIZE</div>
 <div class="sizes" id="sizeButtons">
@@ -247,6 +280,7 @@ footer{padding:22px;text-align:center;font-size:12px;color:#89818f;background:#0
 </div>
 <a class="size-guide" href="#sizeGuide">📏 View Size Guide</a>
 </div>
+
 <div class="detail-line">
 <div class="detail-label">QUANTITY</div>
 <div class="quantity">
@@ -255,10 +289,12 @@ footer{padding:22px;text-align:center;font-size:12px;color:#89818f;background:#0
 <button onclick="changeDetailQty(1)">+</button>
 </div>
 </div>
+
 <div class="detail-actions">
 <button class="add-detail" onclick="addCurrentToCart()">ADD TO CART</button>
 <button class="buy-detail" onclick="buyCurrent()">BUY NOW →</button>
 </div>
+
 <div class="extra-section">
 <h2>Product Highlights</h2>
 <ul class="feature-list">
@@ -270,14 +306,16 @@ footer{padding:22px;text-align:center;font-size:12px;color:#89818f;background:#0
 </div>
 </div>
 </div>
+
 <section class="extra-section">
 <h2>PRODUCT DETAILS</h2>
 <p id="longDescription"></p>
 <p><b>Category:</b> <span id="longCategory"></span></p>
 <p><b>Available sizes:</b> S, M, L, XL, XXL</p>
-<p><b>Payment:</b> UPI. Payment must be checked manually by the seller.</p>
+<p><b>Payment:</b> Cash on Delivery (COD).</p>
 <p><b>Delivery:</b> Delivery address is collected during checkout.</p>
 </section>
+
 <section class="extra-section" id="sizeGuide">
 <h2>SIZE GUIDE</h2>
 <p>Size chart reference. Please confirm actual garment measurements before publishing.</p>
@@ -290,11 +328,13 @@ footer{padding:22px;text-align:center;font-size:12px;color:#89818f;background:#0
 <tr><td>XXL</td><td>44–46 in</td><td>Regular</td></tr>
 </table>
 </section>
+
 <section class="extra-section">
 <h2>DELIVERY & RETURN INFORMATION</h2>
 <p>Delivery availability, delivery charges and estimated delivery date will be confirmed by the store after receiving your order.</p>
 <p>Return and exchange requests must be discussed with the store before dispatch. Please check the product and size details carefully.</p>
 </section>
+
 <section class="extra-section">
 <h2>YOU MAY ALSO LIKE</h2>
 <div class="grid" id="relatedProducts"></div>
@@ -304,8 +344,12 @@ footer{padding:22px;text-align:center;font-size:12px;color:#89818f;background:#0
 <footer>© <span id="year"></span> VIBEFITS ANIME · Wear Your Anime Vibe · Instagram @vibefits.anime</footer>
 
 <div class="backdrop" id="backdrop"></div>
+
 <aside class="drawer" id="cartDrawer">
-<div class="drawer-head"><h2>Your Cart 🛒</h2><button id="closeCart">×</button></div>
+<div class="drawer-head">
+<h2>Your Cart 🛒</h2>
+<button id="closeCart">×</button>
+</div>
 <div class="cart-items" id="cartItems"></div>
 <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
 <button class="primary-btn" style="width:100%" onclick="openCheckout()">PROCEED TO CHECKOUT →</button>
@@ -313,44 +357,84 @@ footer{padding:22px;text-align:center;font-size:12px;color:#89818f;background:#0
 
 <div class="modal-wrap" id="checkoutModal">
 <div class="checkout-box">
-<div class="checkout-head"><h2>Delivery Details</h2><button onclick="closeCheckout()">×</button></div>
+<div class="checkout-head">
+<h2>Delivery Details</h2>
+<button onclick="closeCheckout()">×</button>
+</div>
+
 <p style="color:#bdb3c7;font-size:13px">Please fill in your correct delivery details.</p>
+
 <form id="checkoutForm">
 <div class="form-grid">
-<div class="field full"><label>Full Name *</label><input name="name" required autocomplete="name" placeholder="Enter your full name"></div>
-<div class="field"><label>Mobile Number *</label><input name="phone" required type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit number"></div>
-<div class="field"><label>Alternate Phone</label><input name="alternate" type="tel" maxlength="10" placeholder="Optional"></div>
-<div class="field full"><label>Email Address</label><input name="email" type="email" placeholder="Optional"></div>
-<div class="field full"><label>House / Flat / Building *</label><input name="house" required placeholder="House number, flat or building"></div>
-<div class="field full"><label>Street / Area / Landmark *</label><input name="street" required placeholder="Street, area and nearby landmark"></div>
-<div class="field"><label>City *</label><input name="city" required></div>
-<div class="field"><label>State *</label><input name="state" required></div>
-<div class="field"><label>PIN Code *</label><input name="pin" required type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6"></div>
-<div class="field"><label>Country</label><input name="country" value="India"></div>
-<div class="field full"><label>Delivery Instructions</label><textarea name="instructions" placeholder="Optional delivery instructions"></textarea></div>
 <div class="field full">
-<label>Payment Method *</label>
-<select name="payment" required>
-<option value="UPI">UPI Payment</option>
-<option value="Confirm payment with seller">Confirm payment with seller</option>
-</select>
+<label>Full Name *</label>
+<input name="name" required autocomplete="name" placeholder="Enter your full name">
 </div>
-<div class="field full"><label>UPI Transaction / Reference ID (if paid)</label><input name="reference" placeholder="Optional"></div>
+
+<div class="field">
+<label>Mobile Number *</label>
+<input name="phone" required type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit number">
 </div>
+
+<div class="field">
+<label>Alternate Phone</label>
+<input name="alternate" type="tel" maxlength="10" placeholder="Optional">
+</div>
+
+<div class="field full">
+<label>Email Address</label>
+<input name="email" type="email" placeholder="Optional">
+</div>
+
+<div class="field full">
+<label>House / Flat / Building *</label>
+<input name="house" required placeholder="House number, flat or building">
+</div>
+
+<div class="field full">
+<label>Street / Area / Landmark *</label>
+<input name="street" required placeholder="Street, area and nearby landmark">
+</div>
+
+<div class="field">
+<label>City *</label>
+<input name="city" required>
+</div>
+
+<div class="field">
+<label>State *</label>
+<input name="state" required>
+</div>
+
+<div class="field">
+<label>PIN Code *</label>
+<input name="pin" required type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6">
+</div>
+
+<div class="field">
+<label>Country</label>
+<input name="country" value="India">
+</div>
+
+<div class="field full">
+<label>Delivery Instructions</label>
+<textarea name="instructions" placeholder="Optional delivery instructions"></textarea>
+</div>
+</div>
+
 <div class="payment-box">
-<b>UPI PAYMENT</b>
-<p>UPI ID: <strong id="upiDisplay">9334469386@superyes</strong></p>
-<p>Payment is not automatically verified by this website. The seller must check the payment in their bank or UPI account before dispatch.</p>
+<b>PAYMENT METHOD: CASH ON DELIVERY</b>
+<p>Pay cash when your order is delivered. The seller will confirm your order on WhatsApp.</p>
 </div>
+
 <div class="total-checkout">Order Total: <span id="checkoutTotal">₹0</span></div>
-<button class="whatsapp-btn" type="submit">SEND ORDER ON WHATSAPP ↗</button>
+<button class="whatsapp-btn" type="submit">SEND COD ORDER ON WHATSAPP ↗</button>
 </form>
 </div>
 </div>
 
 <script>
 const WHATSAPP_NUMBER = "91XXXXXXXXXX";
-const UPI_ID = "9334469386@superyes";
 
 const products = [
 {id:"1",name:"Tokyo Revengers Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-01.jpg",description:"Premium anime-inspired hoodie with a bold streetwear look. Comfortable for everyday styling."},
@@ -365,22 +449,23 @@ const products = [
 {id:"10",name:"Jujutsu Kaisen T-Shirt",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-10.jpg",description:"Jujutsu Kaisen-inspired oversized T-shirt."},
 {id:"11",name:"Akatsuki Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-11.jpg",description:"Akatsuki-inspired hoodie for your anime collection."},
 {id:"12",name:"Anime Dream T-Shirt",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-12.jpg",description:"Anime graphic T-shirt with a relaxed everyday fit."},
-{id:"13",name:"Anime Black Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"",description:"Premium anime black hoodie for streetwear lovers."},
-{id:"14",name:"Anime Graphic Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"",description:"Stylish anime graphic oversized T-shirt."},
-{id:"15",name:"Anime Purple Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"",description:"Premium anime-inspired purple hoodie."},
-{id:"16",name:"Anime Streetwear Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"",description:"Comfortable oversized anime streetwear T-shirt."},
-{id:"17",name:"Anime Premium Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"",description:"Premium hoodie for everyday anime styling."},
-{id:"18",name:"Anime Printed Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"",description:"Anime-inspired printed oversized T-shirt."},
-{id:"19",name:"Dark Anime Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"",description:"Dark anime streetwear hoodie."},
-{id:"20",name:"Anime Casual Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"",description:"Casual anime-inspired oversized T-shirt."},
-{id:"21",name:"Anime Style Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"",description:"Anime-inspired premium streetwear hoodie."},
-{id:"22",name:"Anime Vibe Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"",description:"Relaxed fit anime graphic T-shirt."},
-{id:"23",name:"Anime Collection Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"",description:"Premium anime collection hoodie."},
-{id:"24",name:"Anime Oversized Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"",description:"Premium oversized anime streetwear T-shirt."}
+{id:"13",name:"Anime Black Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-13.jpg",description:"Premium anime black hoodie for streetwear lovers."},
+{id:"14",name:"Anime Graphic Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-14.jpg",description:"Stylish anime graphic oversized T-shirt."},
+{id:"15",name:"Anime Purple Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-15.jpg",description:"Premium anime-inspired purple hoodie."},
+{id:"16",name:"Anime Streetwear Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-16.jpg",description:"Comfortable oversized anime streetwear T-shirt."},
+{id:"17",name:"Anime Premium Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-17.jpg",description:"Premium hoodie for everyday anime styling."},
+{id:"18",name:"Anime Printed Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-18.jpg",description:"Anime-inspired printed oversized T-shirt."},
+{id:"19",name:"Dark Anime Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-19.jpg",description:"Dark anime streetwear hoodie."},
+{id:"20",name:"Anime Casual Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-20.jpg",description:"Casual anime-inspired oversized T-shirt."},
+{id:"21",name:"Anime Style Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-21.jpg",description:"Anime-inspired premium streetwear hoodie."},
+{id:"22",name:"Anime Vibe Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-22.jpg",description:"Relaxed fit anime graphic T-shirt."},
+{id:"23",name:"Anime Collection Hoodie",category:"Hoodies",price:1199,oldPrice:1999,image:"anime-23.jpg",description:"Premium anime collection hoodie."},
+{id:"24",name:"Anime Oversized Tee",category:"Oversized Tees",price:999,oldPrice:1999,image:"anime-24.jpg",description:"Premium oversized anime streetwear T-shirt."}
 ];
 
 const $ = s => document.querySelector(s);
 const money = n => "₹" + Number(n || 0).toLocaleString("en-IN");
+
 let activeCategory = "All";
 let visibleCount = 12;
 let currentProduct = null;
@@ -389,40 +474,43 @@ let detailQty = 1;
 let cart = {};
 
 function escapeHTML(v){
-return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+return String(v ?? "").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 }
+
 function imageFallback(name){
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="#17101f"/><text x="300" y="260" text-anchor="middle" fill="#b43bff" font-size="100" font-family="Arial">V</text><text x="300" y="330" text-anchor="middle" fill="white" font-size="25" font-family="Arial">${escapeHTML(name)}</text></svg>`;
 return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
 }
+
 function moneyDiscount(p){
 if(!p.oldPrice||p.oldPrice<=p.price)return "";
 return Math.round((p.oldPrice-p.price)/p.oldPrice*100)+"% OFF";
 }
+
 function renderFilters(){
 const cats=["All","Hoodies","Sweatshirts","Oversized Tees"];
 $("#filters").innerHTML=cats.map(c=>`<button class="filter ${activeCategory===c?"selected":""}" data-category="${c}">${c==="All"?"ALL":c.toUpperCase()}</button>`).join("");
 }
+
 function filteredProducts(){
 const q=$("#searchInput").value.trim().toLowerCase();
 return products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(p.name+" "+p.category).toLowerCase().includes(q));
 }
+
 function setImageFallback(img,name){
-if(!img || !img.getAttribute("src"))return;
 img.onerror=()=>{img.onerror=null;img.src=imageFallback(name)};
 }
-function productPhoto(p){
-return p.image
-? `<img class="product-image" src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" data-open="${p.id}">`
-: `<div class="empty-image"></div>`;
-}
+
 function renderProducts(){
 const list=filteredProducts();
 const shown=list.slice(0,visibleCount);
 $("#resultCount").textContent=shown.length+" of "+list.length+" products";
+
 $("#productGrid").innerHTML=shown.length?shown.map(p=>`
 <article class="card">
-${productPhoto(p)}
+<img class="product-image" src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" data-open="${p.id}">
 <div class="card-info">
 <div class="product-name" data-open="${p.id}">${escapeHTML(p.name)}</div>
 <div class="price">${money(p.price)} <span class="old-price">${money(p.oldPrice)}</span> <span class="discount">${moneyDiscount(p)}</span></div>
@@ -432,32 +520,27 @@ ${productPhoto(p)}
 </div>
 </div>
 </article>`).join(""):`<div style="padding:40px">No products found.</div>`;
+
 $("#productGrid").querySelectorAll("img").forEach(img=>setImageFallback(img,img.alt));
 $("#loadMore").style.display=list.length>visibleCount?"inline-block":"none";
 }
+
 function openProduct(id,addHistory=true){
 const p=products.find(x=>x.id===String(id));
 if(!p)return;
-currentProduct=p;selectedSize="L";detailQty=1;
+
+currentProduct=p;
+selectedSize="L";
+detailQty=1;
+
 $("#homePage").classList.add("hidden");
 $("#productPage").classList.remove("hidden");
 $("#detailCategory").textContent=p.category.toUpperCase();
 $("#detailName").textContent=p.name;
-$("#detailImage").alt=p.name;
-$("#detailImage").onerror=null;
-if(p.image){
 $("#detailImage").src=p.image;
-$("#detailImage").classList.remove("hidden");
-$("#detailEmpty").classList.add("hidden");
+$("#detailImage").alt=p.name;
 setImageFallback($("#detailImage"),p.name);
-$("#thumbnails").innerHTML=`<img class="thumb active" src="${escapeHTML(p.image)}" alt="Product photo">`;
-setImageFallback($("#thumbnails").querySelector("img"),p.name);
-}else{
-$("#detailImage").removeAttribute("src");
-$("#detailImage").classList.add("hidden");
-$("#detailEmpty").classList.remove("hidden");
-$("#thumbnails").innerHTML="";
-}
+
 $("#detailPrice").textContent=money(p.price);
 $("#detailOldPrice").textContent=money(p.oldPrice);
 $("#detailDiscount").textContent=moneyDiscount(p)+" · You save "+money(p.oldPrice-p.price);
@@ -465,45 +548,62 @@ $("#detailDescription").textContent=p.description;
 $("#longDescription").textContent=p.description+" Please check the product photos, size and price before placing your order.";
 $("#longCategory").textContent=p.category;
 $("#detailQty").textContent=detailQty;
+
 updateSizeButtons();
+
+$("#thumbnails").innerHTML=`<img class="thumb active" src="${escapeHTML(p.image)}" alt="Product photo">`;
+setImageFallback($("#thumbnails").querySelector("img"),p.name);
+
 const related=products.filter(x=>x.id!==p.id).slice(0,4);
+
 $("#relatedProducts").innerHTML=related.map(x=>`
 <article class="card">
-${productPhoto(x)}
+<img class="product-image" src="${escapeHTML(x.image)}" data-open="${x.id}" alt="${escapeHTML(x.name)}">
 <div class="card-info">
 <div class="product-name" data-open="${x.id}">${escapeHTML(x.name)}</div>
 <div class="price">${money(x.price)}</div>
 <button class="buy-btn" style="width:100%;padding:9px" data-open="${x.id}">View Product</button>
 </div>
 </article>`).join("");
+
 $("#relatedProducts").querySelectorAll("img").forEach(img=>setImageFallback(img,img.alt));
+
 if(addHistory)history.pushState({page:"product",id:p.id},"","#product-"+p.id);
 window.scrollTo(0,0);
 }
+
 function updateSizeButtons(){
 document.querySelectorAll(".size-btn").forEach(b=>b.classList.toggle("selected",b.dataset.size===selectedSize));
 }
+
 $("#sizeButtons").addEventListener("click",e=>{
 const b=e.target.closest("[data-size]");
 if(!b)return;
 selectedSize=b.dataset.size;
 updateSizeButtons();
 });
+
 function changeDetailQty(n){
 detailQty=Math.max(1,Math.min(20,detailQty+n));
 $("#detailQty").textContent=detailQty;
 }
+
 function goHome(){
 $("#productPage").classList.add("hidden");
 $("#homePage").classList.remove("hidden");
 if(location.hash.startsWith("#product-"))history.pushState({page:"home"},"",location.pathname+location.search);
 window.scrollTo(0,0);
 }
+
 window.addEventListener("popstate",()=>{
 const id=location.hash.startsWith("#product-")?location.hash.replace("#product-",""):"";
 if(id)openProduct(id,false);
-else{$("#productPage").classList.add("hidden");$("#homePage").classList.remove("hidden")}
+else{
+$("#productPage").classList.add("hidden");
+$("#homePage").classList.remove("hidden");
+}
 });
+
 function addToCart(id,size,qty){
 const p=products.find(x=>x.id===String(id));
 if(!p)return;
@@ -512,29 +612,35 @@ cart[key]=cart[key]||{id,size,qty:0};
 cart[key].qty+=qty;
 renderCart();
 }
+
 function addCurrentToCart(){
 if(!currentProduct)return;
 addToCart(currentProduct.id,selectedSize,detailQty);
 openCart();
 }
+
 function buyCurrent(){
 if(!currentProduct)return;
 addToCart(currentProduct.id,selectedSize,detailQty);
 openCart();
 }
+
 function cartEntries(){
 return Object.entries(cart).map(([key,item])=>({key,item,p:products.find(p=>p.id===item.id)})).filter(x=>x.p);
 }
+
 function cartTotal(){
 return cartEntries().reduce((s,x)=>s+x.p.price*x.item.qty,0);
 }
+
 function renderCart(){
 const entries=cartEntries();
 $("#cartCount").textContent=entries.reduce((s,x)=>s+x.item.qty,0);
 $("#cartTotal").textContent=money(cartTotal());
+
 $("#cartItems").innerHTML=entries.length?entries.map(({key,item,p})=>`
 <div class="cart-item">
-${p.image?`<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}">`:""}
+<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}">
 <div class="cart-item-details">
 <strong>${escapeHTML(p.name)}</strong>
 <span>Size: ${escapeHTML(item.size)}</span><br>
@@ -548,6 +654,7 @@ ${p.image?`<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}">`:""}
 </div>
 </div>`).join(""):`<p style="color:#aaa;padding:22px 0">Your cart is empty.</p>`;
 }
+
 $("#cartItems").addEventListener("click",e=>{
 const b=e.target.closest("[data-cart]");
 if(!b)return;
@@ -558,40 +665,61 @@ if(b.dataset.cart==="minus")cart[key].qty--;
 if(b.dataset.cart==="remove"||cart[key].qty<=0)delete cart[key];
 renderCart();
 });
+
 function openCart(){
 $("#cartDrawer").classList.add("open");
 $("#backdrop").classList.add("show");
 }
+
 function closeCart(){
 $("#cartDrawer").classList.remove("open");
 $("#backdrop").classList.remove("show");
 }
+
 $("#openCart").addEventListener("click",openCart);
 $("#closeCart").addEventListener("click",closeCart);
 $("#backdrop").addEventListener("click",closeCart);
+
 function openCheckout(){
-if(!cartEntries().length){alert("Your cart is empty.");return}
+if(!cartEntries().length){
+alert("Your cart is empty.");
+return;
+}
 closeCart();
 $("#checkoutTotal").textContent=money(cartTotal());
-$("#upiDisplay").textContent=UPI_ID;
 $("#checkoutModal").classList.add("show");
 }
+
 function closeCheckout(){
 $("#checkoutModal").classList.remove("show");
 }
+
 $("#checkoutForm").addEventListener("submit",e=>{
 e.preventDefault();
+
 if(!/^[1-9]\d{9,14}$/.test(WHATSAPP_NUMBER)){
 alert("Please replace WHATSAPP_NUMBER in the code with your WhatsApp number, including country code 91.");
 return;
 }
+
 const f=new FormData(e.target);
 const entries=cartEntries();
-if(!entries.length){alert("Your cart is empty.");closeCheckout();return}
+
+if(!entries.length){
+alert("Your cart is empty.");
+closeCheckout();
+return;
+}
+
 const lines=entries.map((x,i)=>`${i+1}. ${x.p.name} | Size: ${x.item.size} | Qty: ${x.item.qty} | ${money(x.p.price*x.item.qty)}`);
+
 const msg=[
-"VIBEFITS ANIME - NEW ORDER","",...lines,"",
-"ORDER TOTAL: "+money(cartTotal()),"",
+"VIBEFITS ANIME - NEW COD ORDER",
+"",
+...lines,
+"",
+"ORDER TOTAL: "+money(cartTotal()),
+"",
 "CUSTOMER DETAILS",
 "Name: "+f.get("name"),
 "Phone: "+f.get("phone"),
@@ -604,12 +732,14 @@ const msg=[
 "PIN: "+f.get("pin"),
 "Country: "+f.get("country"),
 "Delivery instructions: "+(f.get("instructions")||"None"),
-"Payment method: "+f.get("payment"),
-"UPI reference: "+(f.get("reference")||"Not provided"),"",
-"Please confirm order availability, delivery charges and payment status."
+"Payment method: CASH ON DELIVERY",
+"",
+"Please confirm order availability and delivery charges."
 ].join("\n");
+
 window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
 });
+
 $("#filters").addEventListener("click",e=>{
 const b=e.target.closest("[data-category]");
 if(!b)return;
@@ -618,30 +748,47 @@ visibleCount=12;
 renderFilters();
 renderProducts();
 });
+
 $("#searchInput").addEventListener("input",()=>{
 visibleCount=12;
 renderProducts();
 });
+
 $("#loadMore").addEventListener("click",()=>{
 visibleCount+=12;
 renderProducts();
 });
+
 $("#productGrid").addEventListener("click",e=>{
 const open=e.target.closest("[data-open]");
 const add=e.target.closest("[data-add]");
 const buy=e.target.closest("[data-buy]");
+
 if(open)openProduct(open.dataset.open);
-if(add){const p=products.find(x=>x.id===add.dataset.add);if(p)addToCart(p.id,"L",1);openCart()}
-if(buy){const p=products.find(x=>x.id===buy.dataset.buy);if(p)addToCart(p.id,"L",1);openCart()}
+
+if(add){
+const p=products.find(x=>x.id===add.dataset.add);
+if(p)addToCart(p.id,"L",1);
+openCart();
+}
+
+if(buy){
+const p=products.find(x=>x.id===buy.dataset.buy);
+if(p)addToCart(p.id,"L",1);
+openCart();
+}
 });
+
 $("#relatedProducts").addEventListener("click",e=>{
 const b=e.target.closest("[data-open]");
 if(b)openProduct(b.dataset.open);
 });
+
 $("#year").textContent=new Date().getFullYear();
 renderFilters();
 renderProducts();
 renderCart();
 </script>
+
 </body>
 </html>
